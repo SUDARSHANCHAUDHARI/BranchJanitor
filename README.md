@@ -1,12 +1,34 @@
-# BranchJanitor
+<h1 align="center">BranchJanitor</h1>
 
-Safe stale/merged local-branch cleanup. Always scans and shows merged (safe) vs unmerged (keep)
-before deleting. Deletion is opt-in, single-repo only, and only removes branches merged into base.
-Stdlib only (git).
+<p align="center">Safe stale/merged local-branch cleanup</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
+
+Safe stale/merged local-branch cleanup. ALWAYS scans and shows two lists (merged = safe, unmerged = keep) before anything is deleted. Deletion is opt-in, single-repo only, and only ever removes branches merged into the base — never "not main". Stdlib only (git). Guardrails (from the 196-branch incident): * default is report-only (scan → show) * --delete works on ONE repo, never with --all * never deletes: base branch, current branch, main/master/develop/dev/release/*, unmerged
+
+## Usage
 
 ```bash
-python3 branch_janitor.py [REPO]              # report (default cwd)
-python3 branch_janitor.py --all --root PATH   # report across all repos (never deletes)
-python3 branch_janitor.py [REPO] --delete     # delete merged branches (after showing)
+python3 branch_janitor.py [REPO]           # report merged vs unmerged (default cwd)
+python3 branch_janitor.py --all --root PATH  # report across all repos (never deletes)
+python3 branch_janitor.py [REPO] --delete    # delete merged local branches (after showing)
 ```
-Never deletes: base, current, main/master/develop/dev/release, or unmerged. `--delete` is refused with `--all`.
+
+## Requirements
+
+- Python 3 (standard library only — no dependencies)
+
+## About
+
+**BranchJanitor** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
