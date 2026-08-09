@@ -11,6 +11,15 @@
 
 Safe stale/merged local-branch cleanup. ALWAYS scans and shows two lists (merged = safe, unmerged = keep) before anything is deleted. Deletion is opt-in, single-repo only, and only ever removes branches merged into the base — never "not main". Stdlib only (git). Guardrails (from the 196-branch incident): * default is report-only (scan → show) * --delete works on ONE repo, never with --all * never deletes: base branch, current branch, main/master/develop/dev/release/*, unmerged
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/BranchJanitor.git
+cd BranchJanitor
+```
+
 ## Usage
 
 ```bash
@@ -22,6 +31,10 @@ python3 branch_janitor.py [REPO] --delete    # delete merged local branches (aft
 ## Requirements
 
 - Python 3 (standard library only — no dependencies)
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
