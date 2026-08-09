@@ -11,6 +11,13 @@
 
 Safe stale/merged local-branch cleanup. ALWAYS scans and shows two lists (merged = safe, unmerged = keep) before anything is deleted. Deletion is opt-in, single-repo only, and only ever removes branches merged into the base — never "not main". Stdlib only (git). Guardrails (from the 196-branch incident): * default is report-only (scan → show) * --delete works on ONE repo, never with --all * never deletes: base branch, current branch, main/master/develop/dev/release/*, unmerged
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="BranchJanitor screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
