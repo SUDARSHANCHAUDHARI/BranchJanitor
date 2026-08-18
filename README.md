@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
-Safe stale/merged local-branch cleanup. ALWAYS scans and shows two lists (merged = safe, unmerged = keep) before anything is deleted. Deletion is opt-in, single-repo only, and only ever removes branches merged into the base — never "not main". Stdlib only (git). Guardrails (from the 196-branch incident): * default is report-only (scan → show) * --delete works on ONE repo, never with --all * never deletes: base branch, current branch, main/master/develop/dev/release/*, unmerged
+Safe stale/merged local-branch cleanup. It always shows two lists first — merged (safe) and unmerged (keep) — and only ever deletes branches merged into the base. Deletion is opt-in and single-repo only.
 
 ## Screenshot
 
