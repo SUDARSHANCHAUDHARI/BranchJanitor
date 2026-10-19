@@ -23,6 +23,7 @@ import subprocess
 from pathlib import Path
 
 PROTECTED = {"main", "master", "develop", "dev", "release", "HEAD"}
+PROTECTED_PREFIXES = ("release/",)
 PRUNE = {"node_modules", "build", ".gradle", "DerivedData", "Pods"}
 W, B, DIM, G, Y, R = "\033[0m", "\033[1m", "\033[90m", "\033[32m", "\033[33m", "\033[31m"
 ABOUT = ("\n  BranchJanitor v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
@@ -44,13 +45,17 @@ def current_branch(repo) -> str:
     return git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).strip()
 
 
+def is_protected(name: str) -> bool:
+    return name in PROTECTED or name.startswith(PROTECTED_PREFIXES)
+
+
 def branch_list(repo, merged: bool, base: str):
     flag = "--merged" if merged else "--no-merged"
     out = git(repo, ["branch", flag, base])
     names = []
     for line in out.splitlines():
         name = line.replace("*", "").strip()
-        if name and name != base and name not in PROTECTED:
+        if name and name != base and not is_protected(name):
             names.append(name)
     return names
 
