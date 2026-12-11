@@ -35,10 +35,12 @@ def git(repo, args):
 
 
 def base_branch(repo) -> str:
+    # Local branch only (not a tag or remote ref named main). No main/master = no base:
+    # never fall back to the current branch, or "merged" would mean merged into whatever is checked out.
     for b in ("main", "master"):
-        if git(repo, ["rev-parse", "--verify", b]).strip():
+        if git(repo, ["rev-parse", "--verify", "--quiet", f"refs/heads/{b}"]).strip():
             return b
-    return git(repo, ["rev-parse", "--abbrev-ref", "HEAD"]).strip()
+    return ""
 
 
 def current_branch(repo) -> str:
@@ -51,10 +53,12 @@ def is_protected(name: str) -> bool:
 
 def branch_list(repo, merged: bool, base: str):
     flag = "--merged" if merged else "--no-merged"
-    out = git(repo, ["branch", flag, base])
+    # Plain ref names: no "*"/"+" markers and no "(HEAD detached …)" line, unlike `git branch`.
+    out = git(repo, ["for-each-ref", f"{flag}=refs/heads/{base}",
+                     "--format=%(refname:lstrip=2)", "refs/heads/"])
     names = []
     for line in out.splitlines():
-        name = line.replace("*", "").strip()
+        name = line.strip()
         if name and name != base and not is_protected(name):
             names.append(name)
     return names
@@ -63,6 +67,8 @@ def branch_list(repo, merged: bool, base: str):
 def analyze(repo: Path):
     base = base_branch(repo)
     cur = current_branch(repo)
+    if not base:
+        return base, cur, [], []
     merged = [b for b in branch_list(repo, True, base) if b != cur]
     unmerged = branch_list(repo, False, base)
     return base, cur, merged, unmerged
@@ -79,6 +85,9 @@ def find_repos(root: Path):
 
 def report_repo(repo: Path):
     base, cur, merged, unmerged = analyze(repo)
+    if not base:
+        print(f"\n{B}  {repo.name}{W}  {Y}no local main/master branch: skipped (nothing will be deleted){W}")
+        return merged
     print(f"\n{B}  {repo.name}{W}  {DIM}(base: {base}, on: {cur}){W}")
     print(f"  {G}merged (safe to delete): {len(merged)}{W}"
           + (("  " + ", ".join(merged)) if merged else ""))
@@ -122,7 +131,7 @@ def main():
         print(f"\n  {G}Nothing to delete.{W}\n"); return
     print(f"\n  Deleting {len(merged)} merged branch(es)…")
     for b in merged:
-        r = subprocess.run(["git", "-C", str(repo), "branch", "-d", b],
+        r = subprocess.run(["git", "-C", str(repo), "branch", "-d", "--", b],
                            capture_output=True, text=True)
         ok = r.returncode == 0
         print(f"    {(G+'✓') if ok else (R+'✗')}{W} {b}" + ("" if ok else f"  {DIM}{r.stderr.strip()}{W}"))
