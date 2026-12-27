@@ -27,7 +27,7 @@ PROTECTED_PREFIXES = ("release/",)
 PRUNE = {"node_modules", "build", ".gradle", "DerivedData", "Pods"}
 W, B, DIM, G, Y, R = "\033[0m", "\033[1m", "\033[90m", "\033[32m", "\033[33m", "\033[31m"
 ABOUT = ("\n  BranchJanitor v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 
 def git(repo, args):
@@ -102,7 +102,7 @@ def main():
     ap = argparse.ArgumentParser(description="BranchJanitor — safe merged-branch cleanup")
     ap.add_argument("repo", nargs="?", default=".")
     ap.add_argument("--all", action="store_true", help="report across all repos (never deletes)")
-    ap.add_argument("--root", default=str(Path.home() / "SUDARSHAN_CODE" / "sudarshan_repos"))
+    ap.add_argument("--root", default=str(Path.cwd()), help="folder to scan with --all (default: current folder)")
     ap.add_argument("--delete", action="store_true", help="delete merged local branches (single repo only)")
     a = ap.parse_args()
 
